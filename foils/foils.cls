@@ -261,8 +261,8 @@
 \setlength{\fboxsep}{10pt}
 \setlength{\fboxrule}{1pt}
 \setlist{labelsep=10pt, topsep=0pt, partopsep=0pt, itemsep=0pt}
-\setlist[1]{leftmargin=25pt, labelwidth=15pt, parsep=14pt plus 4pt minus 4pt}
-\setlist[2]{leftmargin=22pt, parsep=0pt}
+\setlist[1]{labelwidth=15pt, parsep=14pt plus 4pt minus 4pt}
+\setlist[2,3]{parsep=6pt plus 2pt minus 2pt}
 \setlength{\topsep}{0pt}
 \renewcommand{\labelitemi}{$\m@th\bullet$}
 \renewcommand{\labelitemii}{{\normalfont\bfseries --}}
