@@ -64,6 +64,8 @@
 \iffoils@libertinus
   \RequirePackage{libertinus-type1}
   \RequirePackage{libertinust1math}
+  % The legacy math sterling slot contains a different Libertinus glyph.
+  \renewcommand{\mathsterling}{\text{\textsterling}}
   % Match monospace text in both normal and bold math.
   \DeclareMathAlphabet{\mathtt}{\encodingdefault}{\ttdefault}{m}{n}
   \SetMathAlphabet{\mathtt}{bold}{\encodingdefault}{\ttdefault}{b}{n}
