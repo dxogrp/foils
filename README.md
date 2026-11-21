@@ -5,6 +5,9 @@ the standard `article` class and provides a small slide-deck API with
 landscape letter pages, large sans-serif typography, section and foil title
 pages, appendix numbering, and a bibliography helper.
 
+The class uses Latin Modern with T1 text encoding by default and loads `amsmath` and
+`amssymb` automatically.
+
 ## Installation
 
 For local use, place `foils/foils.cls` where LaTeX can find it. The simplest
@@ -63,13 +66,17 @@ Appendix foils are numbered A1, A2, and so on.
 \end{document}
 ```
 
-Compile with your usual LaTeX engine, for example:
+Compile with pdfLaTeX or, for Latin Modern, XeLaTeX. For example:
 
 ```sh
 pdflatex talk.tex
 ```
 
 ## Class Options
+
+`libertinus`
+: Use Libertinus text and math: `\documentclass[libertinus]{foils}`.
+  pdfLaTeX only; requires `libertinus-type1` and `libertinust1math`.
 
 `169`
 : Use 16:9 slides with a page width of 16 inches and a height of 9 inches:
@@ -86,7 +93,7 @@ pdflatex talk.tex
   `section--page`, for example `2--3`.
 
 All options can be combined, for example
-`\documentclass[169,lefttitles,lecture]{foils}`.
+`\documentclass[libertinus,169,lefttitles,lecture]{foils}`.
 
 Footers and `\pageref` use matching page numbers:
 
@@ -160,11 +167,11 @@ cd doc && pdflatex foils.tex
 ## Example
 
 A sample deck adapted from the classic FoilTeX sample topics is available at
-`sample/foils-sample.tex`. Compile it from
+`sample/samplefoils.tex`. Compile it from
 the repository root with:
 
 ```sh
-TEXINPUTS=foils: pdflatex -output-directory sample sample/foils-sample.tex
+TEXINPUTS=foils: pdflatex -output-directory sample sample/samplefoils.tex
 ```
 
 ## License

@@ -13,7 +13,9 @@
 \maketitle
 
 \pkg{foils} is a minimal \pkg{FoilTeX}-inspired LaTeX slide class.
-It is implemented as \file{foils.cls}, loads the standard \file{article} class, and adds a small set of commands for writing landscape slide decks with large Computer Modern fonts.
+It is implemented as \file{foils.cls}, loads the standard \file{article} class, and adds a small set of commands for writing landscape slide decks with large sans-serif fonts.
+The class uses Latin Modern with T1 text encoding by default and loads \pkg{amsmath} and
+\pkg{amssymb} automatically.
 
 This document describes the public interface provided by the class file \file{foils.cls}.
 
@@ -84,7 +86,7 @@ Appendix foils are numbered A1, A2, and so on.
 \end{document}
 \end{verbatim}
 
-Compile the deck \file{talk.tex} with a standard LaTeX engine:
+Compile the deck \file{talk.tex} with pdfLaTeX or, for Latin Modern, XeLaTeX. For example:
 \begin{verbatim}
 pdflatex talk.tex
 \end{verbatim}
@@ -92,6 +94,7 @@ pdflatex talk.tex
 \section{Class options}
 \pkg{foils} defines the following class options:
 \begin{description}
+  \item[\texttt{libertinus}] Use Libertinus text and math with pdfLaTeX only; requires \pkg{libertinus-type1} and \pkg{libertinust1math}.
   \item[\texttt{169}] Use 16:9 slides with a page width of 16 inches and a height of 9 inches. Margins, typography, and other settings stay the same. Without this option, pages remain 11 by 8.5 inches.
   \item[\texttt{lefttitles}] Make titles created by \cmd{makefoil} flush left. By default, these titles are centered in both page formats.
   \item[\texttt{lecture}] Reset page numbering at each section and print foil numbers as \texttt{section--page}, for example `\texttt{2--3}'.
@@ -102,7 +105,7 @@ Use the option like this:
 \end{verbatim}
 For widescreen slides, use \verb|\documentclass[169]{foils}|.
 For widescreen slides with flush-left titles, use \verb|\documentclass[169,lefttitles]{foils}|.
-All options can be combined as \verb|\documentclass[169,lefttitles,lecture]{foils}|.
+All options can be combined as \verb|\documentclass[libertinus,169,lefttitles,lecture]{foils}|.
 
 To reference a foil, place its label after \cmd{makefoil}:
 \begin{verbatim}
@@ -176,13 +179,14 @@ By default, \pkg{foils} configures the page as landscape letter paper, with an 1
 The \texttt{169} option changes these dimensions to 16 inches by 9 inches while keeping the same margins and typography.
 It sets the PDF page size to the same dimensions.
 
-The default family is sans serif.
+The default encoding is T1 and the default family is Latin Modern Sans.
 Normal body text is set at a large slide-oriented size, with larger display sizes available through the standard
 \cmd{large}, \cmd{Large}, \cmd{LARGE}, \cmd{huge}, and \cmd{Huge} declarations.
 Paragraphs are ragged right with no indentation, and lists use wider label spacing suitable for projected slides.
 
-The class loads \file{fix-cm}, \file{enumitem}, \file{graphicx}, and \file{xcolor}.
+The class loads \file{fix-cm}, \file{fontenc}, \file{amsmath}, \file{amssymb}, \file{enumitem}, \file{graphicx}, and \file{xcolor}.
 You may load additional packages in your document preamble as usual.
+For options to packages loaded by the class, use \cmd{PassOptionsToPackage} before \cmd{documentclass}.
 
 \section{Appendix and references}
 Call \cmd{makeappendix} once before backup slides:
