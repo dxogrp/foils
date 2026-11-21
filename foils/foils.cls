@@ -1,18 +1,23 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{foils}[2026/05/06 Minimal slide class]
+\ProvidesClass{foils}[2026/11/20 Minimal slide class]
 
 \newif\iffoils@lecture
 \newif\iffoils@appendix
 \newif\iffoils@widescreen
 \newif\iffoils@lefttitles
+\newif\iffoils@libertinus
 \DeclareOption{lecture}{\foils@lecturetrue}
 \DeclareOption{169}{\foils@widescreentrue}
 \DeclareOption{lefttitles}{\foils@lefttitlestrue}
+\DeclareOption{libertinus}{\foils@libertinustrue}
 \ProcessOptions\relax
 
 \RequirePackage{fix-cm}
 \LoadClass{article}
+\RequirePackage[T1]{fontenc}
 
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
 \RequirePackage{enumitem}
 \RequirePackage{graphicx}
 \RequirePackage{xcolor}
@@ -48,7 +53,7 @@
   \@colroom\textheight
   \@colht\textheight}
 
-% FoilTeX font-size names and scaled Computer Modern families.
+% FoilTeX font sizes and text/math font selection.
 \newcommand{\foils@xxxpt}{29.86}
 \newcommand{\foils@xxxvipt}{35.83}
 \newcommand{\foils@xliiipt}{43}
@@ -56,115 +61,20 @@
 \newcommand{\foils@xii@ipt}{12.1}
 \newcommand{\foils@xiv@vpt}{14.5}
 \newcommand{\foils@xvii@iiipt}{17.38}
-\newcommand{\foils@textsizerange}{%
-  <12><14.4><17.28><20.74><24.88><29.86><35.83><43.00><51.60>}
-\newcommand{\foils@smallmathrange}{<12.1><14.5><17.38>}
-\newcommand{\foils@largemathrange}{<20.74><24.88><29.86><35.83><43.00><51.60>}
+\iffoils@libertinus
+  \RequirePackage[sfdefault]{libertinus-type1}
+  \RequirePackage{libertinust1math}
+  \DeclareMathAlphabet{\mathtt}{T1}{LibertinusMono-TLF}{m}{n}
+  \SetMathAlphabet{\mathtt}{bold}{T1}{LibertinusMono-TLF}{b}{n}
+\else
+  \RequirePackage{lmodern}
+  % Scale large math symbols with slide text; lmodern fixes them at 10pt.
+  \input{omxlmex.fd}
+  \DeclareFontShape{OMX}{lmex}{m}{n}{<->lmex10}{}
+\fi
 
-\newcommand{\foils@family}[5]{%
-  \DeclareFontShape{#1}{#2}{#3}{#4}
-    {\foils@textsizerange #5}{}}
-\newcommand{\foils@oddfamily}[6]{%
-  \DeclareFontShape{#1}{#2}{#3}{#4}
-    {\foils@smallmathrange #5
-     \foils@textsizerange #6}{}}
-\newcommand{\foils@mathfamily}[6]{%
-  \DeclareFontShape{#1}{#2}{#3}{#4}
-    {\foils@smallmathrange #5
-     \foils@largemathrange #6}{}}
-\newcommand{\foils@subfamily}[5]{%
-  \DeclareFontShape{#1}{#2}{#3}{#4}{<->ssub * #5}{}}
-
-\DeclareFontFamily{OT1}{fcmr}{}
-\foils@oddfamily{OT1}{fcmr}{m}{n}{cmr7}{cmr10}
-\foils@family{OT1}{fcmr}{m}{it}{cmti10}
-\foils@family{OT1}{fcmr}{m}{sc}{cmcsc10}
-\foils@family{OT1}{fcmr}{bx}{n}{cmbx10}
-\foils@family{OT1}{fcmr}{bx}{sl}{cmbxsl10}
-\foils@subfamily{OT1}{fcmr}{b}{n}{fcmr/bx/n}
-\foils@subfamily{OT1}{fcmr}{m}{sl}{fcmss/m/sl}
-\foils@subfamily{OT1}{fcmr}{bx}{it}{fcmr/bx/sl}
-\DeclareFontFamily{OT1}{fcmss}{\fontdimen3\font=1.7\fontdimen3\font}
-\foils@family{OT1}{fcmss}{m}{n}{cmss10}
-\foils@family{OT1}{fcmss}{m}{sl}{cmssi10}
-\foils@family{OT1}{fcmss}{b}{n}{cmssbx10}
-\foils@family{OT1}{fcmss}{bx}{n}{cmssbx10}
-\foils@subfamily{OT1}{fcmss}{m}{it}{fcmr/m/it}
-\foils@family{OT1}{fcmss}{m}{sc}{cmcsc10}
-\foils@subfamily{OT1}{fcmss}{b}{n}{fcmss/bx/n}
-\foils@subfamily{OT1}{fcmss}{bx}{it}{fcmr/bx/it}
-\DeclareFontFamily{OT1}{fcmtt}{\hyphenchar\font\m@ne}
-\foils@family{OT1}{fcmtt}{m}{n}{cmtt10}
-\foils@family{OT1}{fcmtt}{m}{sl}{cmsltt10}
-\foils@subfamily{OT1}{fcmtt}{m}{it}{fcmtt/m/sl}
-\foils@family{OT1}{fcmtt}{bx}{n}{cmtt10}
-\foils@family{OT1}{fcmtt}{bx}{it}{cmsltt10}
-\foils@family{OT1}{fcmtt}{bx}{sl}{cmsltt10}
-\DeclareFontFamily{OML}{fcmm}{\skewchar\font'177}
-\foils@mathfamily{OML}{fcmm}{m}{it}{cmmi7}{cmmi10}
-\foils@mathfamily{OML}{fcmm}{b}{it}{cmmib7}{cmmib10}
-\foils@subfamily{OML}{fcmm}{bx}{it}{fcmm/b/it}
-\DeclareFontFamily{OMS}{fcmsy}{\skewchar\font'60}
-\foils@mathfamily{OMS}{fcmsy}{m}{n}{cmsy7}{cmsy10}
-\foils@mathfamily{OMS}{fcmsy}{b}{n}{cmbsy7}{cmbsy10}
-\foils@subfamily{OMS}{fcmsy}{bx}{n}{fcmsy/b/n}
-\DeclareFontFamily{OML}{fcmss}{\skewchar\font'177}
-\foils@mathfamily{OML}{fcmss}{m}{n}{cmmi7}{cmmi10}
-\foils@mathfamily{OML}{fcmss}{m}{it}{cmmi7}{cmmi10}
-\foils@mathfamily{OML}{fcmss}{m}{sl}{cmmi7}{cmmi10}
-\foils@mathfamily{OML}{fcmss}{m}{sc}{cmmi7}{cmmi10}
-\foils@mathfamily{OML}{fcmss}{b}{n}{cmmi7}{cmmi10}
-\foils@mathfamily{OML}{fcmss}{bx}{n}{cmmi7}{cmmi10}
-\foils@mathfamily{OML}{fcmss}{bx}{it}{cmmi7}{cmmi10}
-\foils@mathfamily{OML}{fcmss}{bx}{sl}{cmmi7}{cmmi10}
-\DeclareFontFamily{OMS}{fcmss}{\skewchar\font'60}
-\foils@mathfamily{OMS}{fcmss}{m}{n}{cmsy7}{cmsy10}
-\foils@mathfamily{OMS}{fcmss}{m}{it}{cmsy7}{cmsy10}
-\foils@mathfamily{OMS}{fcmss}{m}{sl}{cmsy7}{cmsy10}
-\foils@mathfamily{OMS}{fcmss}{m}{sc}{cmsy7}{cmsy10}
-\foils@mathfamily{OMS}{fcmss}{b}{n}{cmbsy7}{cmbsy10}
-\foils@mathfamily{OMS}{fcmss}{bx}{n}{cmbsy7}{cmbsy10}
-\foils@mathfamily{OMS}{fcmss}{bx}{it}{cmbsy7}{cmbsy10}
-\foils@mathfamily{OMS}{fcmss}{bx}{sl}{cmbsy7}{cmbsy10}
-\DeclareFontFamily{OML}{fcmr}{\skewchar\font'177}
-\foils@mathfamily{OML}{fcmr}{m}{n}{cmmi7}{cmmi10}
-\DeclareFontFamily{OML}{fcmtt}{\skewchar\font'177}
-\foils@mathfamily{OML}{fcmtt}{m}{n}{cmmi7}{cmmi10}
-\DeclareFontFamily{OMS}{fcmr}{\skewchar\font'60}
-\foils@mathfamily{OMS}{fcmr}{m}{n}{cmsy7}{cmsy10}
-\DeclareFontFamily{OMS}{fcmtt}{\skewchar\font'60}
-\foils@mathfamily{OMS}{fcmtt}{m}{n}{cmsy7}{cmsy10}
-\DeclareFontFamily{OMX}{fcmex}{}{}
-\foils@mathfamily{OMX}{fcmex}{m}{n}{cmex7}{cmex10}
-
-\def\rmdefault{fcmr}
-\def\sfdefault{fcmss}
-\def\ttdefault{fcmtt}
-\def\bfdefault{bx}
-\SetSymbolFont{operators}{normal}{OT1}{fcmr}{m}{n}
-\SetSymbolFont{letters}{normal}{OML}{fcmm}{m}{it}
-\SetSymbolFont{symbols}{normal}{OMS}{fcmsy}{m}{n}
-\SetSymbolFont{largesymbols}{normal}{OMX}{fcmex}{m}{n}
-\SetSymbolFont{operators}{bold}{OT1}{fcmr}{bx}{n}
-\SetSymbolFont{letters}{bold}{OML}{fcmm}{b}{it}
-\SetSymbolFont{symbols}{bold}{OMS}{fcmsy}{b}{n}
-\SetSymbolFont{largesymbols}{bold}{OMX}{fcmex}{m}{n}
-\DeclareMathAlphabet{\mathrm}{OT1}{fcmr}{m}{n}
-\DeclareMathAlphabet{\mathbf}{OT1}{fcmr}{bx}{n}
-\DeclareMathAlphabet{\mathsf}{OT1}{fcmss}{m}{n}
-\DeclareMathAlphabet{\mathit}{OT1}{fcmr}{m}{it}
-\DeclareMathAlphabet{\mathtt}{OT1}{fcmtt}{m}{n}
-\DeclareOldFontCommand{\rm}{\normalfont\rmfamily}{\mathrm}
-\DeclareOldFontCommand{\sf}{\normalfont\sffamily}{\mathsf}
-\DeclareOldFontCommand{\tt}{\normalfont\ttfamily}{\mathtt}
-\DeclareOldFontCommand{\bf}{\normalfont\bfseries}{\mathbf}
-\DeclareOldFontCommand{\it}{\normalfont\itshape}{\mathit}
-\DeclareOldFontCommand{\sl}{\normalfont\slshape}{\@nomath\sl}
-\DeclareOldFontCommand{\sc}{\normalfont\scshape}{\@nomath\sc}
 \DeclareRobustCommand\em{\@nomath\em
   \ifdim\fontdimen\@ne\font>\z@\upshape\else\slshape\fi}
-\DeclareRobustCommand*\cal{\@fontswitch{\relax}{\mathcal}}
-\DeclareRobustCommand*\mit{\@fontswitch{\relax}{\mathnormal}}
 
 % FoilTeX 20pt text sizes, display skips, and list defaults.
 \DeclareMathSizes{\@xiipt}{\foils@xii@ipt}{\foils@xii@ipt}{\foils@xii@ipt}
@@ -177,7 +87,6 @@
 \DeclareMathSizes{\foils@xliiipt}{\foils@xliiipt}{\foils@xxxpt}{\@xxvpt}
 \DeclareMathSizes{\foils@lipt}{\foils@lipt}{\foils@xxxvipt}{\foils@xxxpt}
 
-\setlength\partopsep{2pt plus 1pt minus 1pt}
 \newcommand\@listIa{\leftmargin\leftmargini
   \topsep 14pt plus 2pt minus 4pt
   \parsep 14pt plus 4pt minus 4pt
@@ -205,15 +114,7 @@
   \topsep\z@
   \parsep\z@
   \itemsep\topsep}
-\renewcommand\@listiv{\leftmargin\leftmarginiv
-  \labelwidth\leftmarginiv\advance\labelwidth-\labelsep}
-\renewcommand\@listv{\leftmargin\leftmarginv
-  \labelwidth\leftmarginv\advance\labelwidth-\labelsep}
-\renewcommand\@listvi{\leftmargin\leftmarginvi
-  \labelwidth\leftmarginvi\advance\labelwidth-\labelsep}
-
 \renewcommand{\familydefault}{\sfdefault}
-\DeclareFontShape{OT1}{cmss}{m}{it}{<->ssub*cmss/m/sl}{}
 \renewcommand{\normalsize}{%
   \@setfontsize\normalsize\@xxpt\@xxvpt
   \abovedisplayskip 30pt plus 3pt minus 9pt%
@@ -264,7 +165,9 @@
 \setlist[1]{labelwidth=15pt, parsep=14pt plus 4pt minus 4pt}
 \setlist[2,3]{parsep=6pt plus 2pt minus 2pt}
 \setlength{\topsep}{0pt}
-\renewcommand{\labelitemi}{$\m@th\bullet$}
+% Libertinus-specific: use a filled triangle because its bullet is small.
+\renewcommand{\labelitemi}{%
+  $\m@th\iffoils@libertinus\blacktriangleright\else\bullet\fi$}
 \renewcommand{\labelitemii}{{\normalfont\bfseries --}}
 \renewcommand{\labelitemiii}{$\m@th\ast$}
 \renewcommand{\labelitemiv}{$\m@th\cdot$}
