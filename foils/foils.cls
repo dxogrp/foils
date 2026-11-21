@@ -62,10 +62,11 @@
 \newcommand{\foils@xiv@vpt}{14.5}
 \newcommand{\foils@xvii@iiipt}{17.38}
 \iffoils@libertinus
-  \RequirePackage[sfdefault]{libertinus-type1}
+  \RequirePackage{libertinus-type1}
   \RequirePackage{libertinust1math}
-  \DeclareMathAlphabet{\mathtt}{T1}{LibertinusMono-TLF}{m}{n}
-  \SetMathAlphabet{\mathtt}{bold}{T1}{LibertinusMono-TLF}{b}{n}
+  % Match monospace text in both normal and bold math.
+  \DeclareMathAlphabet{\mathtt}{\encodingdefault}{\ttdefault}{m}{n}
+  \SetMathAlphabet{\mathtt}{bold}{\encodingdefault}{\ttdefault}{b}{n}
 \else
   \RequirePackage{lmodern}
   % Scale large math symbols with slide text; lmodern fixes them at 10pt.
