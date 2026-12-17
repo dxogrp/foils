@@ -71,6 +71,18 @@
   \SetMathAlphabet{\mathtt}{bold}{\encodingdefault}{\ttdefault}{b}{n}
 \else
   \RequirePackage{lmodern}
+  % Use 7 pt designs for small math, except upright bold (10 pt).
+  \newcommand{\foils@smallmathrange}{%
+    <\foils@xii@ipt><\foils@xiv@vpt><\foils@xvii@iiipt>}
+  \input{ot1lmr.fd}
+  \DeclareFontShape{OT1}{lmr}{m}{n}{\foils@smallmathrange rm-lmr7 <->rm-lmr10}{}
+  \DeclareFontShape{OT1}{lmr}{bx}{n}{<->rm-lmbx10}{}
+  \input{omllmm.fd}
+  \DeclareFontShape{OML}{lmm}{m}{it}{\foils@smallmathrange lmmi7 <->lmmi10}{}
+  \DeclareFontShape{OML}{lmm}{b}{it}{\foils@smallmathrange lmmib7 <->lmmib10}{}
+  \input{omslmsy.fd}
+  \DeclareFontShape{OMS}{lmsy}{m}{n}{\foils@smallmathrange lmsy7 <->lmsy10}{}
+  \DeclareFontShape{OMS}{lmsy}{b}{n}{\foils@smallmathrange lmbsy7 <->lmbsy10}{}
   % Scale large math symbols with slide text; lmodern fixes them at 10pt.
   \input{omxlmex.fd}
   \DeclareFontShape{OMX}{lmex}{m}{n}{<->lmex10}{}
